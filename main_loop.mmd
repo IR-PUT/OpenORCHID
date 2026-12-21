@@ -1,0 +1,51 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+    actorMargin: 60
+    messageMargin: 22
+    boxMargin: 6
+    diagramMarginY: 6
+---
+sequenceDiagram
+    %% Main loop of ORCHID, one intent. The numbers are referenced in the "Data flow" list of the article.
+    %% Background colours = lifecycle phases: preparation, commissioning, operation, decommissioning.
+    %% Orchestrator <-> domains messages pass NATS -> message bus adapter -> Kafka.
+    autonumber
+    actor U as Intent owner
+    participant G as Intent Gateway
+    participant T as Translator (LLM)
+    participant O as Orchestrator (Saga)
+    participant S as SLA Monitor
+    participant D as RAN / CORE domains
+
+    U->>G: POST /intents
+    G->>T: translate
+    T-->>G: RFS
+    G->>O: service order
+
+    rect rgb(213, 232, 212)
+        loop Preparation: next (RAN, CORE) candidate
+            O->>D: feasibility check
+            D-->>O: accept / reject
+        end
+    end
+
+    rect rgb(255, 230, 204)
+        O->>D: provision
+        D-->>O: ACTIVE
+        O->>S: start monitoring
+    end
+
+    rect rgb(225, 213, 231)
+        loop Operation: until expiry
+            D->>S: telemetry
+            S-->>G: SLA state
+        end
+    end
+
+    rect rgb(248, 206, 204)
+        O->>D: terminate
+        D-->>O: DEACTIVATED
+        O-->>G: HANDLING_ENDED
+    end

@@ -1,3 +1,5 @@
 /venv
 /.venv
 __pycache__
+/experiments/results/**/runs
+/experiments/results/**/logs

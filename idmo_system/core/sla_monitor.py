@@ -17,6 +17,8 @@ class SLAMonitor:
 
         #{intent_id: current_handling_state}
         self.intent_states = {}
+        # {intent_id: number of consecutive violating reports}
+        self.consecutive_violations = {}
         self.MAX_HISTORY_PER_SERVICE = 100
 
     async def connect(self):
@@ -57,6 +59,7 @@ class SLAMonitor:
             
             del self.active_services[intent_id]
             del self.intent_states[intent_id]
+            self.consecutive_violations.pop(intent_id, None)
             self.metrics_history.pop(intent_id, None)
 
     async def _on_metrics_received(self, msg):
@@ -106,7 +109,10 @@ class SLAMonitor:
             self.intent_states[intent_id] = new_state
 
         if violations:
+            self.consecutive_violations[intent_id] = self.consecutive_violations.get(intent_id, 0) + 1
             await self._trigger_fault_alert(intent_id, violations, metrics)
+        else:
+            self.consecutive_violations[intent_id] = 0
 
     async def _notify_intent_gateway(self, intent_id, state):
         status_update = {
@@ -128,6 +134,7 @@ class SLAMonitor:
             "intent_id": intent_id,
             "violations": violations,
             "current_metrics": metrics,
+            "consecutive_violations": self.consecutive_violations.get(intent_id, 0),
             "severity": "CRITICAL"
         }
         

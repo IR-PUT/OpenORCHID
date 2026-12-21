@@ -151,21 +151,29 @@ class MessageBusAdapter:
                 except Exception as e:
                     log.error(f"MBA: Feasibility release routing error: {e}")
 
-        async def handle_provisioning():
-            async for msg in provision_sub.messages:
-                try:
-                    data = json.loads(msg.data.decode())
-                    service_topic = data.get("service_topic")
+        async def relay_provisioning(msg):
+            try:
+                data = json.loads(msg.data.decode())
+                service_topic = data.get("service_topic")
 
-                    if service_topic:
-                        await self.register_new_topic(service_topic)
-                        await self.consumer._client.force_metadata_update()
-                        await asyncio.sleep(1.0)
-                    
-                    log.info(f"MBA: Starting Commissioning Phase for Intent {data.get('intent_id')}")
-                    await self._route_to_kafka_domain_specific_topic(data, msg.data)
-                except Exception as e:
-                    log.error(f"MBA: Provisioning routing error: {e}")
+                if service_topic:
+                    await self.register_new_topic(service_topic)
+                    await self.consumer._client.force_metadata_update()
+                    await asyncio.sleep(1.0)
+
+                log.info(f"MBA: Starting Commissioning Phase for Intent {data.get('intent_id')}")
+                await self._route_to_kafka_domain_specific_topic(data, msg.data)
+            except Exception as e:
+                log.error(f"MBA: Provisioning routing error: {e}")
+
+        async def handle_provisioning():
+            # Each service in its own task: creating the service topic takes ~2 s, and services must not queue up
+            # behind each other (that would limit commissioning to one service per ~2 s).
+            pending = set()
+            async for msg in provision_sub.messages:
+                task = asyncio.create_task(relay_provisioning(msg))
+                pending.add(task)
+                task.add_done_callback(pending.discard)
 
         async def handle_termination():
             async for msg in termination_sub.messages:

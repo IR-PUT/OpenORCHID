@@ -34,7 +34,7 @@ def test_valid_scenario():
     ({"runtime": {"duraton_s": 5}}, "Extra inputs are not permitted"),
     ({"domains": BASE["domains"] + [BASE["domains"][1]]}, "domain names must be unique"),
     ({"orchestrator": {"domain_selection": "best"}}, "unknown domain_selection"),
-    ({"intents": [{"expression": "x", "rfs": {}}]}, "exactly one of 'expression' or 'rfs'"),
+    ({"intents": [{"expression": "x", "rfs": {"ran": {"bandwidth_mhz": 10}}}]}, "exactly one of 'expression' or 'rfs'"),
     ({"events": [{"at_s": 1, "domain": "ran-9", "action": "crash"}]}, "unknown domain 'ran-9'"),
     ({"events": [{"at_s": 1, "domain": "core-1", "action": "degrade"}]}, "only supported for RAN"),
     ({"expect": [{"intent": 3, "final_state": "REJECTED"}]}, "there are 1 intents"),
@@ -53,7 +53,7 @@ def test_unknown_core_link():
 
 
 def test_check_expectation():
-    result = IntentResult(index=0, config=IntentConfig(rfs={}), intent_id="INT-1", history=[
+    result = IntentResult(index=0, config=IntentConfig(rfs={"ran": {"bandwidth_mhz": 10}}), intent_id="INT-1", history=[
         {"current_handling_state": "STATE_DEGRADES"},
         {"lifecycle_status": "ACTIVE", "selected_domains": {"ran": "ran-1", "core": "core-1"}, "attempts": [{}, {}]},
         {"current_handling_state": "HANDLING_ENDED", "message": "Service lifecycle expired."},

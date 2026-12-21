@@ -1,0 +1,5779 @@
+{
+  "qwen2.5-coder:1.5b": {
+    "summary": {
+      "model": "qwen2.5-coder:1.5b",
+      "repeats": 3,
+      "sentences": 32,
+      "fields_total": 115,
+      "fields_new": 106,
+      "accuracy_all": [
+        0.8608695652173913,
+        0.0
+      ],
+      "accuracy_new": [
+        0.8490566037735849,
+        0.0
+      ],
+      "accuracy_seen": [
+        1.0,
+        0.0
+      ],
+      "exact_per_run": [
+        17,
+        17,
+        17
+      ],
+      "exact_new_per_run": [
+        15,
+        15,
+        15
+      ],
+      "valid_per_run": [
+        31,
+        31,
+        31
+      ],
+      "errors_per_field": {
+        "ran.bandwidth_mhz": 18,
+        "ran.num_ues": 15,
+        "core.latency_ms": 9,
+        "ran.throughput_mbps": 9,
+        "ran.duration_s": 9,
+        "ran.latency_ms": 6,
+        "core.priority": 3,
+        "ran.tac": 3
+      },
+      "latency_s_mean": 5.261478056246536,
+      "latency_s_median": 4.7931182000320405,
+      "latency_s_max": 9.334435699973255,
+      "errors": {
+        "ran only: core.priority: unexpected 1": 3,
+        "ran only: core.latency_ms: unexpected 10.0": 3,
+        "throughput and UEs: ran.throughput_mbps: expected 300, got 150.0": 3,
+        "throughput and UEs: ran.num_ues: expected 150, got None": 3,
+        "throughput and UEs: ran.bandwidth_mhz: unexpected 300.0": 3,
+        "informal: ran.tac: expected 3000, got None": 3,
+        "gbps throughput: ran.bandwidth_mhz: unexpected 1.5": 3,
+        "core first: ran.bandwidth_mhz: expected 50, got None": 3,
+        "core first: ran.latency_ms: expected 25, got None": 3,
+        "factory: ran.num_ues: expected 300, got None": 3,
+        "throughput only: translation failed": 3,
+        "concert: ran.duration_s: expected 180, got 3.0": 3,
+        "concert: core.latency_ms: unexpected 30.0": 3,
+        "telemedicine: ran.throughput_mbps: expected 50, got None": 3,
+        "telemedicine: ran.bandwidth_mhz: unexpected 50.0": 3,
+        "drones: ran.num_ues: expected 25, got None": 3,
+        "drones: ran.bandwidth_mhz: unexpected 100.0": 3,
+        "drones: core.latency_ms: unexpected 20.0": 3,
+        "milliseconds and minutes: ran.duration_s: expected 60, got 1.0": 3,
+        "long request: ran.num_ues: expected 2500, got None": 3,
+        "two latencies informal: ran.latency_ms: expected 10, got None": 3,
+        "two latencies informal: ran.num_ues: expected 200, got None": 3,
+        "school: ran.duration_s: expected 2700, got 45.0": 3,
+        "throughput per device: ran.throughput_mbps: expected 200, got None": 3,
+        "throughput per device: ran.bandwidth_mhz: unexpected 200.0": 3
+      }
+    },
+    "runs": [
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 6.620379299973138,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 8.055816899985075,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": false,
+          "latency_s": 8.923504599952139,
+          "problems": [
+            "core.priority: unexpected 1",
+            "core.latency_ms: unexpected 10.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 10.0
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 7.571550799999386,
+          "problems": [
+            "ran.throughput_mbps: expected 300, got 150.0",
+            "ran.num_ues: expected 150, got None",
+            "ran.bandwidth_mhz: unexpected 300.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 300.0,
+              "latency_ms": null,
+              "throughput_mbps": 150.0,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 5.575400100031402,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 1.5802043000003323,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 8,
+          "total": 8,
+          "exact": true,
+          "latency_s": 8.70959490002133,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 150.0,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 7.005354500026442,
+          "problems": [
+            "ran.tac: expected 3000, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": false,
+          "latency_s": 4.664576399954967,
+          "problems": [
+            "ran.bandwidth_mhz: unexpected 1.5"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 1.5,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.677836099988781,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.134618199954275,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 2.687746800016612,
+          "problems": [
+            "ran.bandwidth_mhz: expected 50, got None",
+            "ran.latency_ms: expected 25, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.072270800010301,
+          "problems": [
+            "ran.num_ues: expected 300, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.961547399987467,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.401331999979448,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 0,
+          "total": 1,
+          "exact": false,
+          "latency_s": 1.0360127000021748,
+          "problems": [
+            "translation failed"
+          ],
+          "valid": false,
+          "output": null
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.118833900021855,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 4.081383599957917,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 6,
+          "total": 7,
+          "exact": false,
+          "latency_s": 9.334435699973255,
+          "problems": [
+            "ran.duration_s: expected 180, got 3.0",
+            "core.latency_ms: unexpected 30.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 3.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 30.0
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.491909499978647,
+          "problems": [
+            "ran.throughput_mbps: expected 50, got None",
+            "ran.bandwidth_mhz: unexpected 50.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 2.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 4.816655600036029,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.762473599985242,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 5.412445400026627,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.636308399960399,
+          "problems": [
+            "ran.num_ues: expected 25, got None",
+            "ran.bandwidth_mhz: unexpected 100.0",
+            "core.latency_ms: unexpected 20.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": null,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 20.0
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 1.2301800000132062,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 5.287202799983788,
+          "problems": [
+            "ran.duration_s: expected 60, got 1.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 1.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 5,
+          "total": 6,
+          "exact": false,
+          "latency_s": 7.816921899968293,
+          "problems": [
+            "ran.num_ues: expected 2500, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": null,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.6890962999896146,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 1,
+          "total": 3,
+          "exact": false,
+          "latency_s": 1.3821121000219136,
+          "problems": [
+            "ran.latency_ms: expected 10, got None",
+            "ran.num_ues: expected 200, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 4.477342800004408,
+          "problems": [
+            "ran.duration_s: expected 2700, got 45.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 600,
+              "tac": 1000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 4.293630399974063,
+          "problems": [
+            "ran.throughput_mbps: expected 200, got None",
+            "ran.bandwidth_mhz: unexpected 200.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.5591769000166096,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ],
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 6.995259699993767,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 7.021422500023618,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": false,
+          "latency_s": 8.654665199981537,
+          "problems": [
+            "core.priority: unexpected 1",
+            "core.latency_ms: unexpected 10.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 10.0
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 7.709921100002248,
+          "problems": [
+            "ran.throughput_mbps: expected 300, got 150.0",
+            "ran.num_ues: expected 150, got None",
+            "ran.bandwidth_mhz: unexpected 300.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 300.0,
+              "latency_ms": null,
+              "throughput_mbps": 150.0,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.669329999946058,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 1.3279773999820463,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 8,
+          "total": 8,
+          "exact": true,
+          "latency_s": 8.53663739998592,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 150.0,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 6.883073200006038,
+          "problems": [
+            "ran.tac: expected 3000, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": false,
+          "latency_s": 5.223020599980373,
+          "problems": [
+            "ran.bandwidth_mhz: unexpected 1.5"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 1.5,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.871771699981764,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.5947262000408955,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 2.685742300003767,
+          "problems": [
+            "ran.bandwidth_mhz: expected 50, got None",
+            "ran.latency_ms: expected 25, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.29562349995831,
+          "problems": [
+            "ran.num_ues: expected 300, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.992133299994748,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.204299200035166,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 0,
+          "total": 1,
+          "exact": false,
+          "latency_s": 1.4082214999943972,
+          "problems": [
+            "translation failed"
+          ],
+          "valid": false,
+          "output": null
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.2875487999990582,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.878667899989523,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 6,
+          "total": 7,
+          "exact": false,
+          "latency_s": 8.480184599990025,
+          "problems": [
+            "ran.duration_s: expected 180, got 3.0",
+            "core.latency_ms: unexpected 30.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 3.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 30.0
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 7.506234999978915,
+          "problems": [
+            "ran.throughput_mbps: expected 50, got None",
+            "ran.bandwidth_mhz: unexpected 50.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 2.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 3.981412499968428,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.5355027000186965,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.769580800028052,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.065903200011235,
+          "problems": [
+            "ran.num_ues: expected 25, got None",
+            "ran.bandwidth_mhz: unexpected 100.0",
+            "core.latency_ms: unexpected 20.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": null,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 20.0
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 1.1698366000200622,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 5.322215699998196,
+          "problems": [
+            "ran.duration_s: expected 60, got 1.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 1.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 5,
+          "total": 6,
+          "exact": false,
+          "latency_s": 8.450393599981908,
+          "problems": [
+            "ran.num_ues: expected 2500, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": null,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.6900719000259414,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 1,
+          "total": 3,
+          "exact": false,
+          "latency_s": 1.548853299987968,
+          "problems": [
+            "ran.latency_ms: expected 10, got None",
+            "ran.num_ues: expected 200, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 3.7884310000226833,
+          "problems": [
+            "ran.duration_s: expected 2700, got 45.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 600,
+              "tac": 1000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 4.8433512999909,
+          "problems": [
+            "ran.throughput_mbps: expected 200, got None",
+            "ran.bandwidth_mhz: unexpected 200.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.407887400011532,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ],
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 7.468548299977556,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 7.609006799990311,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": false,
+          "latency_s": 7.453496899979655,
+          "problems": [
+            "core.priority: unexpected 1",
+            "core.latency_ms: unexpected 10.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 10.0
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 8.223162300011609,
+          "problems": [
+            "ran.throughput_mbps: expected 300, got 150.0",
+            "ran.num_ues: expected 150, got None",
+            "ran.bandwidth_mhz: unexpected 300.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 300.0,
+              "latency_ms": null,
+              "throughput_mbps": 150.0,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.54576080001425,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 1.6461702999658883,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 8,
+          "total": 8,
+          "exact": true,
+          "latency_s": 8.653646799968556,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 150.0,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 6.915273800026625,
+          "problems": [
+            "ran.tac: expected 3000, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": false,
+          "latency_s": 5.102688700018916,
+          "problems": [
+            "ran.bandwidth_mhz: unexpected 1.5"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 1.5,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.472999699995853,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.711157399986405,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 2.4695785000221804,
+          "problems": [
+            "ran.bandwidth_mhz: expected 50, got None",
+            "ran.latency_ms: expected 25, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 6.976594500010833,
+          "problems": [
+            "ran.num_ues: expected 300, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.711588300007861,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.284958400006872,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 0,
+          "total": 1,
+          "exact": false,
+          "latency_s": 1.4942125999950804,
+          "problems": [
+            "translation failed"
+          ],
+          "valid": false,
+          "output": null
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.051960200013127,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.7525907999952324,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 6,
+          "total": 7,
+          "exact": false,
+          "latency_s": 8.209524100006092,
+          "problems": [
+            "ran.duration_s: expected 180, got 3.0",
+            "core.latency_ms: unexpected 30.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 3.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 30.0
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 7.085756500018761,
+          "problems": [
+            "ran.throughput_mbps: expected 50, got None",
+            "ran.bandwidth_mhz: unexpected 50.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 2.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 4.411379499942996,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.596572100010235,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.768056000000797,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.27158539998345,
+          "problems": [
+            "ran.num_ues: expected 25, got None",
+            "ran.bandwidth_mhz: unexpected 100.0",
+            "core.latency_ms: unexpected 20.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": null,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 20.0
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 1.1421603999915533,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 4.727197900007013,
+          "problems": [
+            "ran.duration_s: expected 60, got 1.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 1.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 5,
+          "total": 6,
+          "exact": false,
+          "latency_s": 8.365811199997552,
+          "problems": [
+            "ran.num_ues: expected 2500, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": null,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.647539199970197,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 1,
+          "total": 3,
+          "exact": false,
+          "latency_s": 1.6456325000035577,
+          "problems": [
+            "ran.latency_ms: expected 10, got None",
+            "ran.num_ues: expected 200, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 3,
+          "total": 4,
+          "exact": false,
+          "latency_s": 4.867320100020152,
+          "problems": [
+            "ran.duration_s: expected 2700, got 45.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 600,
+              "tac": 1000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 4.343060499988496,
+          "problems": [
+            "ran.throughput_mbps: expected 200, got None",
+            "ran.bandwidth_mhz: unexpected 200.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 4.609147100010887,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ]
+    ]
+  },
+  "regex-baseline": {
+    "summary": {
+      "model": "regex-baseline",
+      "repeats": 1,
+      "sentences": 32,
+      "fields_total": 115,
+      "fields_new": 106,
+      "accuracy_all": [
+        0.991304347826087,
+        0.0
+      ],
+      "accuracy_new": [
+        0.9905660377358491,
+        0.0
+      ],
+      "accuracy_seen": [
+        1.0,
+        0.0
+      ],
+      "exact_per_run": [
+        31
+      ],
+      "exact_new_per_run": [
+        29
+      ],
+      "valid_per_run": [
+        32
+      ],
+      "errors_per_field": {
+        "ran.latency_ms": 1,
+        "core.latency_ms": 1
+      },
+      "latency_s_mean": 7.79281253926456e-05,
+      "latency_s_median": 7.059998461045325e-05,
+      "latency_s_max": 0.00019419996533542871,
+      "errors": {
+        "core only: ran.latency_ms: unexpected 8.0": 1,
+        "core only: core.latency_ms: expected 8, got None": 1
+      }
+    },
+    "runs": [
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 0.00012889999197795987,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 8.790002902969718e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 0.00019419996533542871,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 0.00012140005128458142,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 300.0,
+              "num_ues": 150,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 7.750000804662704e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 1,
+          "total": 2,
+          "exact": false,
+          "latency_s": 8.420000085607171e-05,
+          "problems": [
+            "ran.latency_ms: unexpected 8.0",
+            "core.latency_ms: expected 8, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 8,
+          "total": 8,
+          "exact": true,
+          "latency_s": 0.00012099999003112316,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 150.0,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 5.770003190264106e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 8.069997420534492e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 5.64999645575881e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 5.029997555539012e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 8.690002141520381e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 25.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 8.999998681247234e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": 300,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.880000000819564e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 8.289999095723033e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 4.5599997974932194e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 250.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 3.620004281401634e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 4.899996565654874e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 7,
+          "total": 7,
+          "exact": true,
+          "latency_s": 8.510000770911574e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 180.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 8.259998867288232e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 2.0,
+              "throughput_mbps": 50.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 5.709996912628412e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.590003613382578e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 7.239996921271086e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 7.840001489967108e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": 25,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 5.490001058205962e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 6.529997335746884e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 6,
+          "total": 6,
+          "exact": true,
+          "latency_s": 0.00013970001600682735,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": 2500,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.729998858645558e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.430002395063639e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": 200,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 5.23999915458262e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 600,
+              "tac": 1000,
+              "duration_s": 2700.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 5.390000296756625e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 200.0,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 3.470003139227629e-05,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ]
+    ]
+  },
+  "qwen2.5-coder:3b": {
+    "summary": {
+      "model": "qwen2.5-coder:3b",
+      "repeats": 1,
+      "sentences": 32,
+      "fields_total": 115,
+      "fields_new": 106,
+      "accuracy_all": [
+        0.9478260869565217,
+        0.0
+      ],
+      "accuracy_new": [
+        0.9433962264150944,
+        0.0
+      ],
+      "accuracy_seen": [
+        1.0,
+        0.0
+      ],
+      "exact_per_run": [
+        30
+      ],
+      "exact_new_per_run": [
+        28
+      ],
+      "valid_per_run": [
+        31
+      ],
+      "errors_per_field": {
+        "ran.num_ues": 1,
+        "ran.throughput_mbps": 1
+      },
+      "latency_s_mean": 12.20671779686927,
+      "latency_s_median": 10.95598254998913,
+      "latency_s_max": 19.166844099992886,
+      "errors": {
+        "all fields: ran.num_ues: expected 500, got 200": 1,
+        "all fields: ran.throughput_mbps: expected 150, got 500.0": 1,
+        "school: translation failed": 1
+      }
+    },
+    "runs": [
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 14.29866630001925,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 11.546858899993822,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 15.960400099982508,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 10.74276649998501,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 300.0,
+              "num_ues": 150,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 9.469448900024872,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 9.871708099963143,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 6,
+          "total": 8,
+          "exact": false,
+          "latency_s": 18.4909380999743,
+          "problems": [
+            "ran.num_ues: expected 500, got 200",
+            "ran.throughput_mbps: expected 150, got 500.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 500.0,
+              "num_ues": 200,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 15.513904200051911,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 10.75574479997158,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 11.37193089997163,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 10.14949699997669,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 10.399729800003115,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 25.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 19.166844099992886,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": 300,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 11.993914299993776,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 12.278566699998919,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 4.999999999999999
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 9.426509600016288,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 250.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 9.19054199999664,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 8.430610199982766,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 7,
+          "total": 7,
+          "exact": true,
+          "latency_s": 17.588283999997657,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 180.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 16.827736599952914,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 2.0,
+              "throughput_mbps": 50.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 10.334181500016712,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 9.61147450003773,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 11.15622030000668,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 17.661257500003558,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": 25,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 9.166402600007132,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 16.191937599971425,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 6,
+          "total": 6,
+          "exact": true,
+          "latency_s": 18.406763799954206,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": 2500,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 10.284469999955036,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 14.64000329998089,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": 200,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 0,
+          "total": 4,
+          "exact": false,
+          "latency_s": 1.7475112000247464,
+          "problems": [
+            "translation failed"
+          ],
+          "valid": false,
+          "output": null
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 9.503095599997323,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 200.0,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 8.437050500011537,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ]
+    ]
+  },
+  "llama3.2:3b": {
+    "summary": {
+      "model": "llama3.2:3b",
+      "repeats": 1,
+      "sentences": 32,
+      "fields_total": 115,
+      "fields_new": 106,
+      "accuracy_all": [
+        0.8347826086956521,
+        0.0
+      ],
+      "accuracy_new": [
+        0.8207547169811321,
+        0.0
+      ],
+      "accuracy_seen": [
+        1.0,
+        0.0
+      ],
+      "exact_per_run": [
+        19
+      ],
+      "exact_new_per_run": [
+        17
+      ],
+      "valid_per_run": [
+        31
+      ],
+      "errors_per_field": {
+        "ran.num_ues": 6,
+        "ran.duration_s": 5,
+        "ran.bandwidth_mhz": 3,
+        "ran.throughput_mbps": 2,
+        "ran.latency_ms": 2,
+        "core.latency_ms": 1,
+        "core.priority": 1
+      },
+      "latency_s_mean": 7.247402590630372,
+      "latency_s_median": 7.720002649992239,
+      "latency_s_max": 11.476144200016279,
+      "errors": {
+        "throughput and UEs: ran.bandwidth_mhz: unexpected 300.0": 1,
+        "all fields: ran.throughput_mbps: expected 150, got None": 1,
+        "all fields: ran.latency_ms: expected 20, got None": 1,
+        "all fields: core.latency_ms: expected 15, got 20.0": 1,
+        "core first: ran.bandwidth_mhz: expected 50, got None": 1,
+        "core first: ran.latency_ms: expected 25, got None": 1,
+        "factory: ran.num_ues: expected 300, got None": 1,
+        "factory: ran.duration_s: expected 600, got 10.0": 1,
+        "priority words: core.priority: expected 1, got None": 1,
+        "throughput only: translation failed": 1,
+        "telemedicine: ran.duration_s: expected 1200, got 20.0": 1,
+        "drones: ran.num_ues: expected 25, got None": 1,
+        "drones: ran.duration_s: expected 900, got 15.0": 1,
+        "drones: ran.bandwidth_mhz: unexpected 100.0": 1,
+        "long request: ran.num_ues: expected 2500, got None": 1,
+        "two latencies informal: ran.num_ues: expected 200, got None": 1,
+        "school: ran.duration_s: expected 2700, got 45.0": 1,
+        "school: ran.num_ues: expected 600, got None": 1,
+        "throughput per device: ran.throughput_mbps: expected 200, got None": 1,
+        "throughput per device: ran.num_ues: expected 50, got None": 1,
+        "half an hour: ran.duration_s: expected 1800, got 30.0": 1
+      }
+    },
+    "runs": [
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 10.7268929000129,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 10.98299579997547,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 11.476144200016279,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": false,
+          "latency_s": 10.499418000050355,
+          "problems": [
+            "ran.bandwidth_mhz: unexpected 300.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 300.0,
+              "latency_ms": null,
+              "throughput_mbps": 300.0,
+              "num_ues": 150,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 10.324693700007629,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 3.352513200021349,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 5,
+          "total": 8,
+          "exact": false,
+          "latency_s": 10.914337700000033,
+          "problems": [
+            "ran.throughput_mbps: expected 150, got None",
+            "ran.latency_ms: expected 20, got None",
+            "core.latency_ms: expected 15, got 20.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 20.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 9.675063400005456,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 9.109845799976029,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 7.100075200025458,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.256247800018173,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 3.022281399986241,
+          "problems": [
+            "ran.bandwidth_mhz: expected 50, got None",
+            "ran.latency_ms: expected 25, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 3,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.103390199947171,
+          "problems": [
+            "ran.num_ues: expected 300, got None",
+            "ran.duration_s: expected 600, got 10.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 5000,
+              "duration_s": 10.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 7.688256900000852,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 7.581959999981336,
+          "problems": [
+            "core.priority: expected 1, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 0,
+          "total": 1,
+          "exact": false,
+          "latency_s": 2.333891800022684,
+          "problems": [
+            "translation failed"
+          ],
+          "valid": false,
+          "output": null
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 5.811800600029528,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 2.9905042000464164,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 7,
+          "total": 7,
+          "exact": true,
+          "latency_s": 8.998866400041152,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 180.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 8.226956799975596,
+          "problems": [
+            "ran.duration_s: expected 1200, got 20.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 2.0,
+              "throughput_mbps": 50.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 9.111303599958774,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 7.751748399983626,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 8.174608700035606,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 3,
+          "total": 5,
+          "exact": false,
+          "latency_s": 7.360471600026358,
+          "problems": [
+            "ran.num_ues: expected 25, got None",
+            "ran.duration_s: expected 900, got 15.0",
+            "ran.bandwidth_mhz: unexpected 100.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 100.0,
+              "num_ues": null,
+              "tac": 6000,
+              "duration_s": 15.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 2.208981500007212,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 7.0
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 8.37363839999307,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 5,
+          "total": 6,
+          "exact": false,
+          "latency_s": 9.176337799988687,
+          "problems": [
+            "ran.num_ues: expected 2500, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": null,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 6.277312799997162,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 5.577102899958845,
+          "problems": [
+            "ran.num_ues: expected 200, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 2,
+          "total": 4,
+          "exact": false,
+          "latency_s": 5.629313100012951,
+          "problems": [
+            "ran.duration_s: expected 2700, got 45.0",
+            "ran.num_ues: expected 600, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 1,
+          "total": 3,
+          "exact": false,
+          "latency_s": 1.698794700030703,
+          "problems": [
+            "ran.throughput_mbps: expected 200, got None",
+            "ran.num_ues: expected 50, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 2,
+          "total": 3,
+          "exact": false,
+          "latency_s": 5.401133400038816,
+          "problems": [
+            "ran.duration_s: expected 1800, got 30.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ]
+    ]
+  },
+  "qwen2.5-coder:7b": {
+    "summary": {
+      "model": "qwen2.5-coder:7b",
+      "repeats": 1,
+      "sentences": 32,
+      "fields_total": 115,
+      "fields_new": 106,
+      "accuracy_all": [
+        0.9739130434782609,
+        0.0
+      ],
+      "accuracy_new": [
+        0.9716981132075472,
+        0.0
+      ],
+      "accuracy_seen": [
+        1.0,
+        0.0
+      ],
+      "exact_per_run": [
+        29
+      ],
+      "exact_new_per_run": [
+        27
+      ],
+      "valid_per_run": [
+        32
+      ],
+      "errors_per_field": {
+        "ran.throughput_mbps": 2,
+        "ran.bandwidth_mhz": 2,
+        "ran.latency_ms": 1,
+        "core.latency_ms": 1
+      },
+      "latency_s_mean": 17.090460653127593,
+      "latency_s_median": 16.32960710002226,
+      "latency_s_max": 29.319634199957363,
+      "errors": {
+        "telemedicine: ran.throughput_mbps: expected 50, got None": 1,
+        "telemedicine: ran.bandwidth_mhz: unexpected 50.0": 1,
+        "drones: ran.throughput_mbps: expected 100, got None": 1,
+        "drones: ran.bandwidth_mhz: unexpected 100.0": 1,
+        "core latency only: ran.latency_ms: unexpected 7.0": 1,
+        "core latency only: core.latency_ms: expected 7, got None": 1
+      }
+    },
+    "runs": [
+      [
+        {
+          "label": "prompt example 1",
+          "seen": true,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 10.80255770002259,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "prompt example 2",
+          "seen": true,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 13.286463299999014,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 50.0
+            }
+          }
+        },
+        {
+          "label": "ran only",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 12.43128879996948,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 20.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput and UEs",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 11.742570900009014,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 300.0,
+              "num_ues": 150,
+              "tac": 2000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in minutes",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 14.543475300015416,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 120.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core only",
+          "seen": false,
+          "correct": 2,
+          "total": 2,
+          "exact": true,
+          "latency_s": 22.718013400037307,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 8.0
+            }
+          }
+        },
+        {
+          "label": "all fields",
+          "seen": false,
+          "correct": 8,
+          "total": 8,
+          "exact": true,
+          "latency_s": 29.319634199957363,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 200.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": 150.0,
+              "num_ues": 500,
+              "tac": 4000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 15.0
+            }
+          }
+        },
+        {
+          "label": "informal",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 19.46663239999907,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "gbps throughput",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 17.784560100000817,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 1500.0,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 300.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "duration in hours",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 15.43069770000875,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 2000,
+              "tac": null,
+              "duration_s": 3600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "seconds spelled out",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 14.669301999965683,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 20.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 90.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core first",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 17.65427479997743,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 25.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": 12.0
+            }
+          }
+        },
+        {
+          "label": "factory",
+          "seen": false,
+          "correct": 5,
+          "total": 5,
+          "exact": true,
+          "latency_s": 17.36785979999695,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 5.0,
+              "throughput_mbps": null,
+              "num_ues": 300,
+              "tac": 5000,
+              "duration_s": 600.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "distracting numbers",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 16.1079872000264,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "priority words",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 15.78830640000524,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 30.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 5.0
+            }
+          }
+        },
+        {
+          "label": "throughput only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 18.87254990002839,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 250.0,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "bandwidth only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 14.117884400009643,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 10.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "ues only",
+          "seen": false,
+          "correct": 1,
+          "total": 1,
+          "exact": true,
+          "latency_s": 14.05323259998113,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 750,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "concert",
+          "seen": false,
+          "correct": 7,
+          "total": 7,
+          "exact": true,
+          "latency_s": 21.083299899997655,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 30.0,
+              "throughput_mbps": 400.0,
+              "num_ues": 1000,
+              "tac": 2000,
+              "duration_s": 180.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "telemedicine",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 17.21292750001885,
+          "problems": [
+            "ran.throughput_mbps: expected 50, got None",
+            "ran.bandwidth_mhz: unexpected 50.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 50.0,
+              "latency_ms": 2.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 1200.0
+            },
+            "core": {
+              "priority": 1,
+              "latency_ms": 3.0
+            }
+          }
+        },
+        {
+          "label": "abbreviations",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 15.515918600023724,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 40.0,
+              "latency_ms": 15.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 3000,
+              "duration_s": 45.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core priority 3",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 17.24437129998114,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 5000,
+              "tac": null,
+              "duration_s": 7200.0
+            },
+            "core": {
+              "priority": 3,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "passive voice",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 16.22978700004751,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 120.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 4000,
+              "duration_s": 40.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "drones",
+          "seen": false,
+          "correct": 4,
+          "total": 5,
+          "exact": false,
+          "latency_s": 17.8422423999873,
+          "problems": [
+            "ran.throughput_mbps: expected 100, got None",
+            "ran.bandwidth_mhz: unexpected 100.0"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 100.0,
+              "latency_ms": 20.0,
+              "throughput_mbps": null,
+              "num_ues": 25,
+              "tac": 6000,
+              "duration_s": 900.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "core latency only",
+          "seen": false,
+          "correct": 0,
+          "total": 1,
+          "exact": false,
+          "latency_s": 14.925525199971162,
+          "problems": [
+            "ran.latency_ms: unexpected 7.0",
+            "core.latency_ms: expected 7, got None"
+          ],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 7.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "milliseconds and minutes",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 19.819381200009957,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 60.0,
+              "latency_ms": 8.0,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 1000,
+              "duration_s": 60.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "long request",
+          "seen": false,
+          "correct": 6,
+          "total": 6,
+          "exact": true,
+          "latency_s": 26.945866300025955,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 150.0,
+              "latency_ms": null,
+              "throughput_mbps": 600.0,
+              "num_ues": 2500,
+              "tac": 7000,
+              "duration_s": 240.0
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "decimal values",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 18.90850889997091,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 12.5,
+              "latency_ms": 7.5,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": null,
+              "duration_s": 30.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "two latencies informal",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 17.573745600006077,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": 10.0,
+              "throughput_mbps": null,
+              "num_ues": 200,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": 4.0
+            }
+          }
+        },
+        {
+          "label": "school",
+          "seen": false,
+          "correct": 4,
+          "total": 4,
+          "exact": true,
+          "latency_s": 16.429427199997008,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 80.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": 600,
+              "tac": 1000,
+              "duration_s": 2700.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "throughput per device",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 16.099199299991596,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": null,
+              "latency_ms": null,
+              "throughput_mbps": 200.0,
+              "num_ues": 50,
+              "tac": null,
+              "duration_s": null
+            },
+            "core": {
+              "priority": 2,
+              "latency_ms": null
+            }
+          }
+        },
+        {
+          "label": "half an hour",
+          "seen": false,
+          "correct": 3,
+          "total": 3,
+          "exact": true,
+          "latency_s": 14.907249600044452,
+          "problems": [],
+          "valid": true,
+          "output": {
+            "ran": {
+              "bandwidth_mhz": 25.0,
+              "latency_ms": null,
+              "throughput_mbps": null,
+              "num_ues": null,
+              "tac": 2000,
+              "duration_s": 1800.0
+            },
+            "core": {
+              "priority": null,
+              "latency_ms": null
+            }
+          }
+        }
+      ]
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "scenario": "sla_degradation",
   "passed": true,
-  "elapsed_s": 23.77,
+  "elapsed_s": 19.97,
   "registered_domains": [
     "core-1",
     "ran-aging",
@@ -11,7 +11,7 @@
   "missing_domains": [],
   "events": [
     {
-      "t_s": 5.011,
+      "t_s": 5.003,
       "at_s": 5.0,
       "domain": "ran-event",
       "action": "degrade",
@@ -19,8 +19,8 @@
       "latency_factor": 3.0
     },
     {
-      "t_s": 10.005,
-      "at_s": 10.0,
+      "t_s": 6.502,
+      "at_s": 6.5,
       "domain": "ran-event",
       "action": "restore",
       "throughput_factor": 1.0,
@@ -45,8 +45,8 @@
           }
         }
       },
-      "intent_id": "INT-1B67BEF7",
-      "submitted_at_s": 0.0008626000490039587,
+      "intent_id": "INT-A46E67C9",
+      "submitted_at_s": 0.0006597999599762261,
       "final_state": "HANDLING_ENDED",
       "selected_domains": {
         "ran": "ran-aging",
@@ -63,11 +63,11 @@
         }
       ],
       "sla_degraded": true,
-      "last_message": "Service lifecycle expired and resources released.",
+      "last_message": "Service terminated: Persistent SLA violation (3 consecutive reports); resources released.",
       "history": [
         {
-          "t_s": 2.14,
-          "intent_id": "INT-1B67BEF7",
+          "t_s": 2.131,
+          "intent_id": "INT-A46E67C9",
           "lifecycle_status": "ACTIVE",
           "message": "Service is fully operational.",
           "selected_domains": {
@@ -86,22 +86,22 @@
           ]
         },
         {
-          "t_s": 3.141,
+          "t_s": 3.143,
           "message_type": "IntentStatusUpdate",
-          "intent_id": "INT-1B67BEF7",
+          "intent_id": "INT-A46E67C9",
           "current_handling_state": "STATE_COMPLIES"
         },
         {
-          "t_s": 6.184,
+          "t_s": 6.196,
           "message_type": "IntentStatusUpdate",
-          "intent_id": "INT-1B67BEF7",
+          "intent_id": "INT-A46E67C9",
           "current_handling_state": "STATE_DEGRADES"
         },
         {
-          "t_s": 17.175,
-          "intent_id": "INT-1B67BEF7",
+          "t_s": 8.269,
+          "intent_id": "INT-A46E67C9",
           "current_handling_state": "HANDLING_ENDED",
-          "message": "Service lifecycle expired and resources released."
+          "message": "Service terminated: Persistent SLA violation (3 consecutive reports); resources released."
         }
       ]
     },
@@ -122,8 +122,8 @@
           }
         }
       },
-      "intent_id": "INT-F232EB09",
-      "submitted_at_s": 0.01344989996869117,
+      "intent_id": "INT-7C2E5A16",
+      "submitted_at_s": 0.0031597999623045325,
       "final_state": "HANDLING_ENDED",
       "selected_domains": {
         "ran": "ran-event",
@@ -143,8 +143,8 @@
       "last_message": "Service lifecycle expired and resources released.",
       "history": [
         {
-          "t_s": 4.158,
-          "intent_id": "INT-F232EB09",
+          "t_s": 2.13,
+          "intent_id": "INT-7C2E5A16",
           "lifecycle_status": "ACTIVE",
           "message": "Service is fully operational.",
           "selected_domains": {
@@ -163,20 +163,26 @@
           ]
         },
         {
-          "t_s": 5.17,
+          "t_s": 3.142,
           "message_type": "IntentStatusUpdate",
-          "intent_id": "INT-F232EB09",
-          "current_handling_state": "STATE_DEGRADES"
-        },
-        {
-          "t_s": 10.242,
-          "message_type": "IntentStatusUpdate",
-          "intent_id": "INT-F232EB09",
+          "intent_id": "INT-7C2E5A16",
           "current_handling_state": "STATE_COMPLIES"
         },
         {
-          "t_s": 19.22,
-          "intent_id": "INT-F232EB09",
+          "t_s": 5.18,
+          "message_type": "IntentStatusUpdate",
+          "intent_id": "INT-7C2E5A16",
+          "current_handling_state": "STATE_DEGRADES"
+        },
+        {
+          "t_s": 7.218,
+          "message_type": "IntentStatusUpdate",
+          "intent_id": "INT-7C2E5A16",
+          "current_handling_state": "STATE_COMPLIES"
+        },
+        {
+          "t_s": 17.182,
+          "intent_id": "INT-7C2E5A16",
           "current_handling_state": "HANDLING_ENDED",
           "message": "Service lifecycle expired and resources released."
         }
@@ -199,8 +205,8 @@
           }
         }
       },
-      "intent_id": "INT-87C2312C",
-      "submitted_at_s": 0.019229199970141053,
+      "intent_id": "INT-DC4BE928",
+      "submitted_at_s": 0.005051499989349395,
       "final_state": "HANDLING_ENDED",
       "selected_domains": {
         "ran": "ran-noisy",
@@ -220,8 +226,8 @@
       "last_message": "Service lifecycle expired and resources released.",
       "history": [
         {
-          "t_s": 6.185,
-          "intent_id": "INT-87C2312C",
+          "t_s": 2.131,
+          "intent_id": "INT-DC4BE928",
           "lifecycle_status": "ACTIVE",
           "message": "Service is fully operational.",
           "selected_domains": {
@@ -240,14 +246,14 @@
           ]
         },
         {
-          "t_s": 7.194,
+          "t_s": 3.143,
           "message_type": "IntentStatusUpdate",
-          "intent_id": "INT-87C2312C",
+          "intent_id": "INT-DC4BE928",
           "current_handling_state": "STATE_COMPLIES"
         },
         {
-          "t_s": 21.208,
-          "intent_id": "INT-87C2312C",
+          "t_s": 17.182,
+          "intent_id": "INT-DC4BE928",
           "current_handling_state": "HANDLING_ENDED",
           "message": "Service lifecycle expired and resources released."
         }
@@ -260,6 +266,7 @@
       "final_state": "HANDLING_ENDED",
       "ran": "ran-aging",
       "sla_degraded": true,
+      "message_contains": "Persistent SLA violation",
       "passed": true,
       "failures": []
     },
@@ -268,6 +275,7 @@
       "final_state": "HANDLING_ENDED",
       "ran": "ran-event",
       "sla_degraded": true,
+      "message_contains": "lifecycle expired",
       "passed": true,
       "failures": []
     },

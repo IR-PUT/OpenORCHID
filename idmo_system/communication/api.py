@@ -1,7 +1,7 @@
 from typing import ClassVar
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class BaseMessage(BaseModel):
@@ -40,23 +40,24 @@ class UnityRanCapabilities(BaseModel):
 
 
 class RanRFS(BaseModel):
-    """Resource Facing Service requested from a RAN domain. Missing values (None) are not constrained."""
+    """Resource Facing Service requested from a RAN domain. Missing values (None) are not constrained.
+    The bounds reject implausible values (e.g. from the LLM); whether a domain can serve them is decided by feasibility."""
     model_config = ConfigDict(extra="forbid")
 
-    bandwidth_mhz: float | None = None
-    latency_ms: float | None = None
-    throughput_mbps: float | None = None
-    num_ues: int | None = None
-    tac: int | None = None # Tracking Area Code where the service is needed
-    duration_s: float | None = None
+    bandwidth_mhz: float | None = Field(default=None, gt=0, le=10_000)
+    latency_ms: float | None = Field(default=None, gt=0, le=10_000)
+    throughput_mbps: float | None = Field(default=None, gt=0, le=1_000_000)
+    num_ues: int | None = Field(default=None, ge=1, le=10_000_000)
+    tac: int | None = Field(default=None, ge=0, le=0xFFFFFF) # Tracking Area Code (24 bits in 5G)
+    duration_s: float | None = Field(default=None, gt=0, le=30 * 24 * 3600)
 
 
 class CoreRFS(BaseModel):
     """Resource Facing Service requested from a CORE domain."""
     model_config = ConfigDict(extra="forbid")
 
-    priority: int | None = None
-    latency_ms: float | None = None # Max RAN <-> CORE link latency
+    priority: int | None = Field(default=None, ge=1, le=10) # 1 = highest
+    latency_ms: float | None = Field(default=None, gt=0, le=10_000) # Max RAN <-> CORE link latency
 
 
 class ResourceFacingService(BaseModel):
@@ -64,6 +65,12 @@ class ResourceFacingService(BaseModel):
 
     ran: RanRFS = RanRFS()
     core: CoreRFS = CoreRFS()
+
+    @model_validator(mode="after")
+    def _not_empty(self):
+        if all(v is None for v in (*self.ran.model_dump().values(), *self.core.model_dump().values())):
+            raise ValueError("the request does not specify any requirement")
+        return self
 
 
 class DomainRegistrationRequest(BaseMessage):

@@ -1,6 +1,7 @@
 # Telemetry profiles and injected degradation, observed by the SLA monitor.
 name: sla_degradation
-description: A RAN that slowly degrades, one hit by a temporary degradation event, and a noisy but compliant one.
+description: A RAN that slowly degrades (service ended after 3 violating reports in a row), one hit by a short
+  degradation event (tolerated), and a noisy but compliant one.
 
 runtime:
   duration_s: 60
@@ -22,7 +23,7 @@ domains:
     behavior:
       telemetry: { interval_s: 1, profile: degrading, degradation_per_report: 0.1, throughput_mbps: 100, latency_ms: 10 }
 
-  - name: ran-event                  # stable, but degraded by an event between 5 s and 10 s
+  - name: ran-event                  # stable, but degraded by a short event (fewer reports than the limit)
     type: ran
     capabilities:
       maxNumberofUEs: 500
@@ -54,9 +55,9 @@ intents:
 
 events:
   - { at_s: 5, domain: ran-event, action: degrade, throughput_factor: 0.5, latency_factor: 3.0 }
-  - { at_s: 10, domain: ran-event, action: restore }
+  - { at_s: 6.5, domain: ran-event, action: restore }
 
 expect:
-  - { intent: 0, final_state: HANDLING_ENDED, ran: ran-aging, sla_degraded: true }
-  - { intent: 1, final_state: HANDLING_ENDED, ran: ran-event, sla_degraded: true }
+  - { intent: 0, final_state: HANDLING_ENDED, ran: ran-aging, sla_degraded: true, message_contains: "Persistent SLA violation" }
+  - { intent: 1, final_state: HANDLING_ENDED, ran: ran-event, sla_degraded: true, message_contains: "lifecycle expired" }
   - { intent: 2, final_state: HANDLING_ENDED, ran: ran-noisy, sla_degraded: false }

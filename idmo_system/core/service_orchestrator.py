@@ -14,7 +14,7 @@ DEFAULT_SERVICE_DURATION_S = 60.0
 class ServiceSaga:
     """Represents the lifecycle of a single Service Intent (Saga Instance)"""
     def __init__(self, intent_id, rfs_ran, rfs_core, nats_client, select_candidates,
-                 max_candidates=3, feasibility_timeout_s=5.0):
+                 max_candidates=3, feasibility_timeout_s=5.0, max_sla_violations=3):
         self.intent_id = intent_id
         self.rfs_ran = rfs_ran
         self.rfs_core = rfs_core
@@ -35,8 +35,10 @@ class ServiceSaga:
         self.attempt = 0
         self.attempts = [] # History: one entry per tried candidate
 
+        # SLA: the service is terminated after this many consecutive violating telemetry reports (None = never).
         self.fault_count = 0
-        self.MAX_FAULT_THRESHOLD = 3
+        self.max_sla_violations = max_sla_violations
+        self.termination_reason = None
 
         # Inventory query can race with domain registration startup.
         self.inventory_retry_count = 6
@@ -226,16 +228,17 @@ class ServiceSaga:
             log.warning(f"Saga-{self.intent_id}: Time expired. Initiating Termination.")
             await self.terminate_service()
 
-    async def terminate_service(self):
+    async def terminate_service(self, reason="Lifecycle Expired"):
         """Sends event ServiceTermination to DMOs."""
         self.state = "DECOMMISSIONING"
-        
+        self.termination_reason = reason
+
         termination_event = {
             "message_type": "ServiceTermination",
             "intent_id": self.intent_id,
             "service_topic": self.service_topic,
             "target_domains": self.selected_domains,
-            "reason": "Lifecycle Expired"
+            "reason": reason
         }
         
         await self.nc.publish("service.order.terminate", json.dumps(termination_event).encode())
@@ -243,20 +246,21 @@ class ServiceSaga:
     async def process_fault(self, fault_data):
         self.fault_count += 1
         violations = fault_data.get("violations", [])
-        
-        log.warning(f"Saga {self.intent_id}: Fault detected ({self.fault_count}/{self.MAX_FAULT_THRESHOLD}). Issues: {violations}")
+        # Consecutive violating reports, counted by the SLA monitor (a compliant report resets it).
+        consecutive = fault_data.get("consecutive_violations", self.fault_count)
+        threshold = self.max_sla_violations
 
-        if self.fault_count < self.MAX_FAULT_THRESHOLD:
-            log.info(f"Saga {self.intent_id}: Monitoring situation... (Temporary fluctuation?)")
+        log.warning(f"Saga {self.intent_id}: SLA violation ({consecutive} in a row, limit {threshold}). Issues: {violations}")
+        if threshold is None or consecutive < threshold or self.state != "OPERATION":
             return
 
-        if self.fault_count == self.MAX_FAULT_THRESHOLD:
-            # TODO: recovery (e.g. re-provisioning on the next candidate) is not implemented yet.
-            log.critical(f"Saga {self.intent_id}: SLS threshold exceeded consistently. Recovery needed!")
+        # TODO: recovery (e.g. re-provisioning on the next candidate) is not implemented yet - the service is ended.
+        log.critical(f"Saga {self.intent_id}: SLA violated in {consecutive} consecutive reports. Terminating the service.")
+        await self.terminate_service(reason=f"Persistent SLA violation ({consecutive} consecutive reports)")
 
 class ServiceOrchestrator:
     def __init__(self, nats_url="nats://localhost:4222", domain_selection="first_available",
-                 max_candidates=3, feasibility_timeout_s=5.0, seed=None):
+                 max_candidates=3, feasibility_timeout_s=5.0, seed=None, max_sla_violations=3):
         self.nats_url = nats_url
         self.nc = None
         self.active_sagas = {}
@@ -264,6 +268,7 @@ class ServiceOrchestrator:
         self.max_candidates = max_candidates
         self.feasibility_timeout_s = feasibility_timeout_s
         self._rng = random.Random(seed)
+        self.max_sla_violations = max_sla_violations
 
     async def connect(self):
         self.nc = await nats.connect(self.nats_url)
@@ -277,6 +282,8 @@ class ServiceOrchestrator:
         log.info("Service Orchestrator: Online.")
 
     async def handle_new_order(self, msg):
+        # Sagas rejected after a feasibility timeout are not dropped at that moment - drop them here.
+        self.active_sagas = {i: s for i, s in self.active_sagas.items() if s.state != "REJECTED"}
         data = json.loads(msg.data.decode())
         intent_id = data["intent_id"]
         saga = ServiceSaga(
@@ -285,6 +292,7 @@ class ServiceOrchestrator:
                                       load=self._domain_load(), rng=self._rng),
             max_candidates=self.max_candidates,
             feasibility_timeout_s=self.feasibility_timeout_s,
+            max_sla_violations=self.max_sla_violations,
         )
         self.active_sagas[intent_id] = saga
         await saga.start()
@@ -372,7 +380,9 @@ class ServiceOrchestrator:
                     final_report = {
                         "intent_id": intent_id,
                         "current_handling_state": "HANDLING_ENDED",
-                        "message": "Service lifecycle expired and resources released."
+                        "message": ("Service lifecycle expired and resources released."
+                                    if saga.termination_reason in (None, "Lifecycle Expired") else
+                                    f"Service terminated: {saga.termination_reason}; resources released.")
                     }
                     del self.active_sagas[intent_id]
 
@@ -390,9 +400,12 @@ class ServiceOrchestrator:
         
         log.warning(f"Orchestrator: Received DomainHeartbeatLost for {lost_domain_id}")
 
+        # Only services provisioned (or being provisioned) in the lost domain; a saga still in preparation moves on
+        # to the next candidate after its feasibility timeout, a rejected one is finished.
         affected_intents = [
-            intent_id for intent_id, saga in self.active_sagas.items() 
-            if lost_domain_id in saga.selected_domains.values()
+            intent_id for intent_id, saga in self.active_sagas.items()
+            if saga.state in ("COMMISSIONING", "OPERATION", "DECOMMISSIONING")
+            and lost_domain_id in saga.selected_domains.values()
         ]
 
         for intent_id in affected_intents:

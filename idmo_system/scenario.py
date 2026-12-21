@@ -40,6 +40,8 @@ class OrchestratorConfig(_StrictModel):
     max_candidates: int = Field(default=3, ge=1) # How many (RAN, CORE) pairs to try before rejecting
     feasibility_timeout_s: float = 5.0 # A domain that does not answer in time counts as a rejection
     seed: int | None = None # Seed for the "random" strategy
+    # A service is terminated after this many consecutive telemetry reports violating its SLA; null = never
+    max_sla_violations: int | None = Field(default=3, ge=1)
 
     @model_validator(mode="after")
     def _known_strategy(self):

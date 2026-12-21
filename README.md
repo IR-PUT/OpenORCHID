@@ -59,7 +59,7 @@ All NATS and Kafka messages, the intent status updates and a `report.json` with 
 | [`multi_domain`](scenarios/multi_domain.yaml) | Domain selection (TA coverage, link latency), capacity limits, retries with the next candidate |
 | [`capacity_exhaustion`](scenarios/capacity_exhaustion.yaml) | Least-loaded balancing until capacity runs out; capacity returns when services expire |
 | [`domain_failure`](scenarios/domain_failure.yaml) | A crashed RAN and a RAN without heartbeats; resources released for later intents |
-| [`sla_degradation`](scenarios/sla_degradation.yaml) | Degrading, randomly fluctuating and temporarily degraded telemetry vs. the SLA |
+| [`sla_degradation`](scenarios/sla_degradation.yaml) | Degrading (terminated after 3 violating reports), briefly degraded (tolerated) and noisy telemetry vs. the SLA |
 | [`custom_domain`](scenarios/custom_domain.yaml) | A domain with user-defined logic (custom broker class) |
 
 ## Writing a Scenario
@@ -98,7 +98,8 @@ expect:
 The main sections:
 
 - **`runtime`** — run length, `kafka` and `nats` (`mock` / `real`), `llm` (`mock` / `ollama`), endpoints, `seed`, `output_dir`.
-- **`orchestrator`** — `domain_selection` strategy, `max_candidates`, `feasibility_timeout_s`.
+- **`orchestrator`** — `domain_selection` strategy, `max_candidates`, `feasibility_timeout_s`, `max_sla_violations`
+  (consecutive violating telemetry reports after which a service is terminated, default 3, `null` = never).
 - **`registry`** — `heartbeat_interval_s`, `max_missed_heartbeats`.
 - **`domains`** — `capabilities` (what the domain registers with) and `behavior` (capacity, telemetry profile).
 - **`intents`** — natural-language `expression` (translated by the LLM) or structured `rfs`.
@@ -183,13 +184,31 @@ uv run python -m idmo_system evaluate-llm            # translation accuracy on a
 ```
 
 `evaluate-llm` compares the extracted RFS fields with the expected ones (`--model` to try another model). The small
-default model gets about **90% of the fields** right (31/34, 5 of 8 sentences exactly) at 2–11 s per sentence on a CPU;
-typical mistakes are confusing throughput with bandwidth, missing an informally written tracking area, and inventing
-values that are not in the text. Structured `rfs` intents do not use the LLM at all.
+test set has 32 sentences (115 fields; 2 of them are the prompt's few-shot examples). The small default model gets
+**86% of the fields** right (17 of 32 sentences exactly) at ~5 s per sentence on a CPU; `qwen2.5-coder:3b` gets 95%
+(~12 s), `qwen2.5-coder:7b` 97% (~17 s). Typical mistakes: device counts taken as bandwidth/throughput, minutes not
+converted to seconds, a radio latency copied into the core latency. Structured `rfs` intents do not use the LLM at all.
 
 The example scenarios are tuned for the mock LLM, which answers instantly: with a real LLM a translated intent reaches
 the orchestrator only after the translation (several seconds), so timing-dependent expectations — e.g. in
 `multi_domain` — can differ, and the sentence meant to fail translation gets "translated". `basic` passes end-to-end.
+
+## Experiments
+
+`experiments/` holds the evaluations reported in the article (not part of the test suite):
+
+```bash
+uv run python -m experiments.compare_strategies     # 4 strategies x {1, 6} candidates x 10 workloads (~15 min)
+uv run python -m experiments.compare_strategies --failure   # the same with ran-2 crashing at t = 30 s
+uv run python -m experiments.scalability            # arrival-rate and domain-count sweeps (~12 min; --real: real buses)
+uv run python -m experiments.evaluate_llm --models qwen2.5-coder:1.5b llama3.2:3b --regex   # models vs regex baseline
+```
+
+`compare_strategies` runs the topology `experiments/strategy_comparison.yaml` (three RANs of different size and link
+latency, two COREs) with generated workloads (Poisson arrivals, 30% of the intents need a 5 ms core link), each run in
+its own process with the mocks. It writes `experiments/results/runs.csv`, `summary.csv` and `summary.tex`: acceptance
+(overall / latency-sensitive / other), carried bandwidth-time, rejected feasibility attempts per intent, link latency
+and the load split between the RANs.
 
 ## Tests
 
@@ -214,13 +233,19 @@ This is a demonstrator, not a production orchestrator:
   component loses its state.
 - **A lost domain cannot come back** under the same name during a run (re-registration after a heartbeat loss is not handled).
 - **One process.** All components and simulated domains run in a single process; there is no distributed deployment yet.
+- **Real-Kafka throughput.** Every service gets its own topic and each domain opens one consumer per service, all in
+  one process: on the docker-compose Kafka this works up to ~2 intents/s (~40 concurrent services); at 4/s feasibility
+  answers start timing out (mocks: 16/s without problems). See `experiments/scalability.py --real`.
 - **Simulated domains.** RAN and CORE brokers model capacity and telemetry, they do not control real network functions.
 - **Simplified selection.** Frequency bands, positioning and compute capabilities (CPU, memory) are registered but not
   used in domain selection.
 - **Tested setups:** every scenario in mock mode and with real Kafka and NATS (separately and together);
   the Ollama LLM end-to-end with `basic` and with `evaluate-llm`.
-- **Small LLM.** The default 1.5B model mistranslates roughly every tenth field (see [LLM (Ollama)](#llm-ollama));
-  the translated RFS is validated, but not checked for plausibility.
+- **Small LLM.** The default 1.5B model mistranslates roughly every tenth field (see [LLM (Ollama)](#llm-ollama)).
+  The RFS is validated and checked for plausibility (positive values within physical bounds, at least one requirement),
+  but contradictory combinations of plausible values are not detected.
+- **No security.** No authentication/authorization at the gateway, no TLS/ACLs on Kafka and NATS, no tenant isolation —
+  run it only in a trusted lab network.
 
 ## Architecture at a Glance
 
